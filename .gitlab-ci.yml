@@ -1,0 +1,49 @@
+# Copyright (C) 2025 Simon Josefsson <simon@josefsson.org>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+container:
+  image: debian:trixie-slim
+  tags: [ saas-linux-medium-amd64 ]
+  variables:
+    # https://discussion.fedoraproject.org/t/125528/7
+    # https://arnaudr.io/2025/03/24/build-container-images-with-buildahpodman-in-gitlab-ci/
+    NETAVARK_FW: iptables
+  before_script:
+  - apt-get update
+  - apt-get install -y buildah ca-certificates
+  script:
+  - echo "$CI_REGISTRY_PASSWORD" | buildah login --password-stdin -u "$CI_REGISTRY_USER" "$CI_REGISTRY"
+  - buildah build -t $CI_REGISTRY_IMAGE:$CI_JOB_NAME $CI_JOB_NAME
+  - buildah push $CI_REGISTRY_IMAGE:$CI_JOB_NAME
+  - buildah logout "$CI_REGISTRY"
+
+build:
+  needs: [ "container" ]
+  tags: [ saas-linux-large-amd64 ]
+  image: $CI_REGISTRY_IMAGE:container
+  script:
+  - mount -o dev,remount /builds
+  - ls -la /dev/fuse
+  - capsh --print
+  - SOURCE_DATE_EPOCH=$(git log -1 --format=%cd --date=unix) ./run.sh
+  - |
+    time curl --location --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+     --upload-file SHA256SUMS \
+     "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/diffos-live/$CI_COMMIT_BRANCH/live-image-amd64.hybrid.iso.SHA256SUMS"
+    time curl --location --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+     --upload-file live-image-amd64.hybrid.iso \
+     "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/diffos-live/$CI_COMMIT_BRANCH/live-image-amd64.hybrid.iso"
+  - cat SHA256SUMS
+  - sha256sum -c SHA256SUMS

@@ -36,14 +36,49 @@ build:
   script:
   - mount -o dev,remount /builds
   - ls -la /dev/fuse
+  - setarch --show
   - capsh --print
   - SOURCE_DATE_EPOCH=$(git log -1 --format=%cd --date=unix) ./run.sh
-  - |
+  - ls -l live-image-amd64.hybrid.iso
+  - echo "# $CI_JOB_URL" | tee SHA256SUMS
+  - sha256sum live-image-amd64.hybrid.iso | tee --append SHA256SUMS
+  - | # https://docs.gitlab.com/user/packages/generic_packages/#publish-a-package
     time curl --location --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
      --upload-file SHA256SUMS \
      "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/diffos-live/$CI_COMMIT_BRANCH/live-image-amd64.hybrid.iso.SHA256SUMS"
     time curl --location --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
      --upload-file live-image-amd64.hybrid.iso \
      "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/diffos-live/$CI_COMMIT_BRANCH/live-image-amd64.hybrid.iso"
-  - cat SHA256SUMS
   - sha256sum -c SHA256SUMS
+  artifacts:
+    expire_in: 2 weeks
+    when: always
+    paths:
+    - live-image-amd64.hybrid.iso
+    - live-image-amd64.hybrid.iso.SHA256SUMS
+
+.pages:
+  stage: deploy
+  needs: ["build"]
+  image: debian:trixie-slim
+  before_script:
+  - apt-get install -y --update md2html
+  script:
+  - rm -rfv public
+  - mkdir -pv public
+  - md2html README.md > public/index.html
+  - mv -v live-image-amd64.hybrid.iso* public/
+  artifacts:
+    when: on_success
+    paths:
+      - public
+
+pages:
+  extends: .pages
+  only:
+    - main
+
+pages-test:
+  extends: .pages
+  except:
+    - main

@@ -20,7 +20,7 @@ MAINTAINER Simon Josefsson <simon@josefsson.org>
 RUN df -h && \
     apt-get update -q && \
     apt-get dist-upgrade -q -y && \
-    apt-get install -q -y libcap2-bin live-build curl && \
+    apt-get install -q -y libcap2-bin curl git live-build && \
     df -h && \
     rm -rf /var/lib/apt/lists/* && \
     rm -rf /usr/lib/x86_64-linux-gnu/gconv /usr/lib/x86_64-linux-gnu/perl* /usr/share/doc /usr/share/locale /usr/share/perl* /usr/share/man /usr/share/X11 && \

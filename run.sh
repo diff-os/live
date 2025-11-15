@@ -19,6 +19,13 @@ set -eux
 
 SUITE=trixie
 
+apt-get update
+apt-get download $(grep '^firmware-' config/package-lists/debian-libre.list.chroot)
+mkdir -pv config/includes.installer/
+for f in firmware-*.deb; do
+    dpkg -x $f config/includes.installer/
+done
+
 lb config \
    --distribution "diffos-$SUITE" \
    --distribution-binary "diffos-$SUITE" \
@@ -46,10 +53,5 @@ lb config \
 lb build \
     --debug \
     --verbose \
-
-ls -l live-image-amd64.hybrid.iso
-
-test -n "$CI_JOB_URL" && echo "# $CI_JOB_URL" | tee SHA256SUMS
-sha256sum live-image-amd64.hybrid.iso >> SHA256SUMS
 
 exit 0

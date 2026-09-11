@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Simon Josefsson <simon@josefsson.org>
+# Copyright (C) 2025-2026 Simon Josefsson <simon@josefsson.org>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -13,72 +13,220 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-container:
+.container: &container
+  stage: build
   image: debian:trixie-slim
-  tags: [ saas-linux-medium-amd64 ]
-  variables:
-    # https://discussion.fedoraproject.org/t/125528/7
-    # https://arnaudr.io/2025/03/24/build-container-images-with-buildahpodman-in-gitlab-ci/
-    NETAVARK_FW: iptables
-  before_script:
-  - apt-get update
-  - apt-get install -y buildah ca-certificates
   script:
-  - echo "$CI_REGISTRY_PASSWORD" | buildah login --password-stdin -u "$CI_REGISTRY_USER" "$CI_REGISTRY"
-  - buildah build -t $CI_REGISTRY_IMAGE:$CI_JOB_NAME $CI_JOB_NAME
-  - buildah push $CI_REGISTRY_IMAGE:$CI_JOB_NAME
-  - buildah logout "$CI_REGISTRY"
+  - ./prepare.sh
 
-build:
-  needs: [ "container" ]
-  tags: [ saas-linux-large-amd64 ]
-  image: $CI_REGISTRY_IMAGE:container
+container-amd64:
+  tags: [ saas-linux-medium-amd64 ]
+  extends: .container
+
+container-arm64:
+  tags: [ saas-linux-medium-arm64 ]
+  extends: .container
+
+container-ppc64el:
+  tags: [ ppc64el-privileged ]
+  extends: .container
+
+container-riscv64:
+  tags: [ riscv64-privileged ]
+  extends: .container
+
+.build: &build
+  stage: build
+  image: $CI_REGISTRY_IMAGE:container-$LBHOST
   script:
-  - mount -o dev,remount /builds
+  - mount
   - ls -la /dev/fuse
   - setarch --show
   - capsh --print
-  - SOURCE_DATE_EPOCH=$(git log -1 --format=%cd --date=unix) ./run.sh
-  - ls -l live-image-amd64.hybrid.iso
-  - echo "# $CI_JOB_URL" | tee SHA256SUMS
-  - sha256sum live-image-amd64.hybrid.iso | tee --append SHA256SUMS
+  - apt-get update
+  - mkdir /work && cp run.sh /work && cd /work # /builds nodev mount
+  - ./run.sh 2>&1 | tee -p $CI_PROJECT_DIR/run.log | head -1000
+  - ISO=diffos-${CI_COMMIT_TAG:-$CI_COMMIT_BRANCH}-$LBHOST-$CONFIGURATION.iso
+  - mv live-image-$LBHOST.hybrid.iso $ISO
+  - ls -l $ISO
+  - echo "# $CI_JOB_URL" | tee SHA256SUM
+  - sha256sum $ISO | tee --append SHA256SUM
   - | # https://docs.gitlab.com/user/packages/generic_packages/#publish-a-package
-    time curl --location --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
-     --upload-file SHA256SUMS \
-     "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/diffos-live/$CI_COMMIT_BRANCH/live-image-amd64.hybrid.iso.SHA256SUMS"
-    time curl --location --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
-     --upload-file live-image-amd64.hybrid.iso \
-     "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/diffos-live/$CI_COMMIT_BRANCH/live-image-amd64.hybrid.iso"
-  - sha256sum -c SHA256SUMS
+    time curl --retry 5 --location --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+     --upload-file SHA256SUM \
+     "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/${CI_COMMIT_TAG:-$CI_COMMIT_BRANCH}/$ISO.SHA256SUM"
+    time curl --retry 5 --location --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+     --upload-file $ISO \
+     "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/${CI_COMMIT_TAG:-$CI_COMMIT_BRANCH}/$ISO"
+  - sha256sum -c SHA256SUM
+  after_script:
+    - dmesg > $CI_PROJECT_DIR/dmesg.log || true
   artifacts:
-    expire_in: 2 weeks
     when: always
     paths:
-    - live-image-amd64.hybrid.iso
-    - live-image-amd64.hybrid.iso.SHA256SUMS
+    - ./*.log
 
-.pages:
+build-amd64:
+  needs: [ "container-amd64" ]
+  tags: [ saas-linux-medium-amd64 ]
+  variables:
+    LBHOST: amd64
+  extends: .build
+  parallel:
+    matrix:
+      - CONFIGURATION: [ slim, standard, gnome, kde, xfce ]
+
+build-arm64:
+  needs: [ "container-arm64" ]
+  tags: [ saas-linux-medium-arm64 ]
+  variables:
+    LBHOST: arm64
+  extends: .build
+  parallel:
+    matrix:
+      - CONFIGURATION: [ slim, standard, gnome, kde, xfce ]
+
+build-ppc64el:
+  needs: [ "container-ppc64el" ]
+  tags: [ ppc64el-privileged ]
+  variables:
+    LBHOST: ppc64el
+  extends: .build
+  parallel:
+    matrix:
+      - CONFIGURATION: [ standard, gnome ]
+
+build-riscv64:
+  needs: [ "container-riscv64" ]
+  tags: [ riscv64-privileged ]
+  variables:
+    LBHOST: riscv64
+  extends: .build
+  parallel:
+    matrix:
+      - CONFIGURATION: [ standard, gnome ]
+
+release:
   stage: deploy
-  needs: ["build"]
-  image: debian:trixie-slim
-  before_script:
-  - apt-get install -y --update md2html
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG
   script:
-  - rm -rfv public
-  - mkdir -pv public
-  - md2html README.md > public/index.html
-  - mv -v live-image-amd64.hybrid.iso* public/
-  artifacts:
-    when: on_success
-    paths:
-      - public
-
-pages:
-  extends: .pages
-  only:
-    - main
-
-pages-test:
-  extends: .pages
-  except:
-    - main
+    - echo # https://gitlab.com/gitlab-org/gitlab/-/issues/223856
+  release:
+    tag_name: '$CI_COMMIT_TAG'
+    description: '$CI_COMMIT_TAG'
+    assets:
+      links:
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-slim.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-slim.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-slim.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-slim.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-slim.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-slim.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-standard.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-standard.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-standard.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-standard.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-standard.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-standard.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-gnome.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-gnome.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-gnome.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-gnome.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-gnome.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-gnome.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-kde.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-kde.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-kde.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-kde.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-kde.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-kde.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-xfce.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-xfce.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-xfce.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-xfce.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-xfce.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-xfce.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-slim.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-slim.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-slim.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-slim.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-slim.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-slim.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-standard.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-standard.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-standard.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-standard.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-standard.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-standard.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-gnome.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-gnome.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-gnome.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-gnome.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-gnome.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-gnome.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-kde.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-kde.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-kde.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-kde.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-kde.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-kde.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-xfce.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-xfce.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-xfce.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-xfce.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-xfce.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-xfce.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-ppc64el-standard.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-ppc64el-standard.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-ppc64el-standard.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-ppc64el-standard.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-ppc64el-standard.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-ppc64el-standard.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-ppc64el-gnome.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-ppc64el-gnome.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-ppc64el-gnome.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-ppc64el-gnome.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-ppc64el-gnome.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-ppc64el-gnome.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-riscv64-standard.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-riscv64-standard.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-riscv64-standard.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-riscv64-standard.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-riscv64-standard.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-riscv64-standard.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-riscv64-gnome.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-riscv64-gnome.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-riscv64-gnome.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-riscv64-gnome.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-riscv64-gnome.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-riscv64-gnome.iso.SHA256SUM'
+          link_type: 'other'

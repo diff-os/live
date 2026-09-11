@@ -18,9 +18,44 @@
 set -eux
 
 SUITE=trixie
+case ${CONFIGURATION} in
+    "slim")
+	PACKAGES=""
+	;;
+    "standard")
+	PACKAGES="live-task-standard"
+	;;
+    "gnome")
+	PACKAGES="live-task-gnome spice-vdagent"
+	;;
+    "kde")
+	PACKAGES="live-task-kde spice-vdagent"
+	;;
+    "xfce")
+	PACKAGES="live-task-xfce spice-vdagent"
+	;;
+    *)
+	echo "Unknown CONFIGURATION"
+	exit 1
+esac
+
+mkdir -pv config/bootloaders
+wget -nv  -O "config/bootloaders/splash.svg" \
+     "https://www.diffos.org/logo/splash.svg"
+
+mkdir -pv config/package-lists
+
+cat<<EOF > config/package-lists/diffos.list.chroot
+debian-installer-launcher
+firmware-ath9k-htc
+firmware-carl9170
+firmware-linux-free
+parted
+$PACKAGES
+EOF
 
 apt-get update
-apt-get download $(grep '^firmware-' config/package-lists/debian-libre.list.chroot)
+apt-get download $(grep '^firmware-' config/package-lists/diffos.list.chroot)
 mkdir -pv config/includes.installer/
 for f in firmware-*.deb; do
     dpkg -x $f config/includes.installer/

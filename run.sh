@@ -48,19 +48,33 @@ case ${CONFIGURATION} in
 	exit 1
 esac
 
+mkdir -pv config/package-lists
+
+cat<<EOF > config/package-lists/diffos.list
+wpasupplicant
+iw
+EOF
+
+echo "$PACKAGES" > config/package-lists/desktop.list.chroot
+
+echo "espeakup" > config/package-lists/accessibility.list.binary
+echo "brltty" >> config/package-lists/accessibility.list.binary
+
 mkdir -pv config/bootloaders
 wget -nv  -O "config/bootloaders/splash.svg" \
      "https://www.diffos.org/logo/splash.svg"
 
-mkdir -pv config/package-lists
+mkdir -p config/hooks/normal
+cp -a ${LIVE_BUILD_EXAMPLES}/hooks/reproducible/* config/hooks/normal
+# https://lists.debian.org/debian-live/2026/03/msg00004.html
+rm -fv config/hooks/normal/5000-reproducible-timestamp-for-pool.hook.binary
+rm -fv config/hooks/normal/5010-reproducible-timestamp-for-installer-kernel.hook.binary
 
 cat<<EOF > config/package-lists/diffos.list.chroot
-debian-installer-launcher
 firmware-ath9k-htc
 firmware-carl9170
 firmware-linux-free
 parted
-$PACKAGES
 EOF
 
 apt-get update
@@ -69,12 +83,6 @@ mkdir -pv config/includes.installer/
 for f in firmware-*.deb; do
     dpkg -x $f config/includes.installer/
 done
-
-mkdir -p config/hooks/normal
-cp -a ${LIVE_BUILD_EXAMPLES}/hooks/reproducible/* config/hooks/normal
-# https://lists.debian.org/debian-live/2026/03/msg00004.html
-rm -fv config/hooks/normal/5000-reproducible-timestamp-for-pool.hook.binary
-rm -fv config/hooks/normal/5010-reproducible-timestamp-for-installer-kernel.hook.binary
 
 lb config \
    --distribution "diffos-$SUITE" \

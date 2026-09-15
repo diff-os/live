@@ -17,6 +17,15 @@
 
 set -eux
 
+export SOURCE_DATE_EPOCH=$(git log -1 --format=%cd --date=unix)
+
+if test -d /live-build; then
+    git -C /live-build log -1
+    LIVE_BUILD_EXAMPLES=/live-build/examples
+else
+    LIVE_BUILD_EXAMPLES=/usr/share/doc/live-build/examples
+fi
+
 SUITE=trixie
 case ${CONFIGURATION} in
     "slim")
@@ -60,6 +69,12 @@ mkdir -pv config/includes.installer/
 for f in firmware-*.deb; do
     dpkg -x $f config/includes.installer/
 done
+
+mkdir -p config/hooks/normal
+cp -a ${LIVE_BUILD_EXAMPLES}/hooks/reproducible/* config/hooks/normal
+# https://lists.debian.org/debian-live/2026/03/msg00004.html
+rm -fv config/hooks/normal/5000-reproducible-timestamp-for-pool.hook.binary
+rm -fv config/hooks/normal/5010-reproducible-timestamp-for-installer-kernel.hook.binary
 
 lb config \
    --distribution "diffos-$SUITE" \

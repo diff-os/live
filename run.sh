@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Copyright (C) 2025 Simon Josefsson <simon@josefsson.org>
+# Copyright (C) 2025-2026 Simon Josefsson <simon@josefsson.org>
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -27,6 +27,8 @@ else
 fi
 
 SUITE=trixie
+
+ARCH=$(dpkg --print-architecture)
 case ${CONFIGURATION} in
     "slim")
 	PACKAGES=""
@@ -66,6 +68,7 @@ wget -nv  -O "config/bootloaders/splash.svg" \
 
 mkdir -p config/hooks/normal
 cp -a ${LIVE_BUILD_EXAMPLES}/hooks/reproducible/* config/hooks/normal
+
 # https://lists.debian.org/debian-live/2026/03/msg00004.html
 rm -fv config/hooks/normal/5000-reproducible-timestamp-for-pool.hook.binary
 rm -fv config/hooks/normal/5010-reproducible-timestamp-for-installer-kernel.hook.binary
@@ -77,12 +80,22 @@ firmware-linux-free
 parted
 EOF
 
-apt-get update
-apt-get download $(grep '^firmware-' config/package-lists/diffos.list.chroot)
-mkdir -pv config/includes.installer/
-for f in firmware-*.deb; do
-    dpkg -x $f config/includes.installer/
-done
+mkdir -p config/hooks/live
+cat <<EOF > config/hooks/live/5000-calamares-sources-final-fix.hook.chroot
+#!/bin/sh
+set -e
+echo "P: \$(basename \$0) DiffOS Live Calamares sources-final hook"
+if test -e /usr/share/calamares/helpers/calamares-sources-final; then
+  sed -i -e 's/ non-free-firmware//' /usr/share/calamares/helpers/calamares-sources-final
+  sed -i -e 's,debian.org/debian,diffos.org/diffos,' /usr/share/calamares/helpers/calamares-sources-final
+  sed -i -e 's,trixie,diffos-trixie,' /usr/share/calamares/helpers/calamares-sources-final
+  sed -i -e 's,\(.*backports\),#\1,' /usr/share/calamares/helpers/calamares-sources-final
+  echo "P: \$(basename \$0) Bugfix hook has been applied"
+  cat /usr/share/calamares/helpers/calamares-sources-final
+else
+  echo "P: \$(basename \$0) Calamares not found, ignoring"
+fi
+EOF
 
 lb config \
    --distribution "diffos-$SUITE" \
@@ -90,9 +103,9 @@ lb config \
    --distribution-chroot "diffos-$SUITE" \
    --firmware-binary false \
    --firmware-chroot false \
-   --iso-application "DiffOS" \
+   --iso-application "DiffOS Live ${CI_COMMIT_TAG:-$SUITE} $CONFIGURATION $ARCH" \
    --iso-publisher "DiffOS; https://www.diffos.org/" \
-   --iso-volume "DiffOS Live $SUITE" \
+   --iso-volume "diffos-${CI_COMMIT_TAG:-$SUITE}-$CONFIGURATION-$ARCH" \
    --keyring-packages "diffos-archive-keyring" \
    --memtest memtest86+ \
    --mirror-binary "http://deb.diffos.org/diffos/" \

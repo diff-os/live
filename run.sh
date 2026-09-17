@@ -37,13 +37,13 @@ case ${CONFIGURATION} in
 	PACKAGES="live-task-standard"
 	;;
     "gnome")
-	PACKAGES="live-task-gnome spice-vdagent"
+	PACKAGES="live-task-gnome spice-vdagent spice-webdavd calamares-settings-diffos calamares-settings-debian- thunderbird- thunderbird-l10n-ja- kasumi- mlterm- xiterm+thai-"
 	;;
     "kde")
-	PACKAGES="live-task-kde spice-vdagent"
+	PACKAGES="live-task-kde spice-vdagent calamares-settings-diffos calamares-settings-debian-"
 	;;
     "xfce")
-	PACKAGES="live-task-xfce spice-vdagent"
+	PACKAGES="live-task-xfce spice-vdagent calamares-settings-diffos calamares-settings-debian-"
 	;;
     *)
 	echo "Unknown CONFIGURATION"
@@ -58,7 +58,6 @@ iw
 EOF
 
 echo "$PACKAGES" > config/package-lists/desktop.list.chroot
-
 echo "espeakup" > config/package-lists/accessibility.list.binary
 echo "brltty" >> config/package-lists/accessibility.list.binary
 
@@ -78,23 +77,6 @@ firmware-ath9k-htc
 firmware-carl9170
 firmware-linux-free
 parted
-EOF
-
-mkdir -p config/hooks/live
-cat <<EOF > config/hooks/live/5000-calamares-sources-final-fix.hook.chroot
-#!/bin/sh
-set -e
-echo "P: \$(basename \$0) DiffOS Live Calamares sources-final hook"
-if test -e /usr/share/calamares/helpers/calamares-sources-final; then
-  sed -i -e 's/ non-free-firmware//' /usr/share/calamares/helpers/calamares-sources-final
-  sed -i -e 's,debian.org/debian,diffos.org/diffos,' /usr/share/calamares/helpers/calamares-sources-final
-  sed -i -e 's,trixie,diffos-trixie,' /usr/share/calamares/helpers/calamares-sources-final
-  sed -i -e 's,\(.*backports\),#\1,' /usr/share/calamares/helpers/calamares-sources-final
-  echo "P: \$(basename \$0) Bugfix hook has been applied"
-  cat /usr/share/calamares/helpers/calamares-sources-final
-else
-  echo "P: \$(basename \$0) Calamares not found, ignoring"
-fi
 EOF
 
 lb config \

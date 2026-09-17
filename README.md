@@ -37,7 +37,8 @@ sha256sum -c diffos-main-amd64-gnome.iso.SHA256SUM
 Run in a virtual machine:
 
 ```
-kvm -m 8G -cdrom diffos-main-amd64-gnome.iso
+dd if=/dev/zero of=hda.raw count=20 bs=1G conv=sparse
+kvm -m 12G -hda hda.raw -cdrom diffos-main-amd64-gnome.iso
 ```
 
 Burn to an USB drive for installation on physical hardware:

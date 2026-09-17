@@ -62,11 +62,20 @@ echo "espeakup" > config/package-lists/accessibility.list.binary
 echo "brltty" >> config/package-lists/accessibility.list.binary
 
 mkdir -pv config/bootloaders
-wget -nv  -O "config/bootloaders/splash.svg" \
+wget -nv -O "config/bootloaders/splash.svg" \
      "https://www.diffos.org/logo/splash.svg"
 
 mkdir -p config/hooks/normal
 cp -a ${LIVE_BUILD_EXAMPLES}/hooks/reproducible/* config/hooks/normal
+
+cat << EOFHOOK > config/hooks/normal/9090-diffos.hook.chroot
+#!/bin/sh
+set -e
+sed -i 's/LIVE_HOSTNAME="debian"/LIVE_HOSTNAME="diffos"/' /usr/lib/live/init-config.sh
+sed -i 's/LIVE_USER_FULLNAME="Debian Live user"/LIVE_USER_FULLNAME="DiffOS Live user"/' /usr/lib/live/init-config.sh
+echo "P: \$(basename \$0) Bugfix hook has been applied"
+EOFHOOK
+chmod +x config/hooks/normal/9090-diffos.hook.chroot
 
 cat<<EOF > config/package-lists/diffos.list.chroot
 firmware-ath9k-htc

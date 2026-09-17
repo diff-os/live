@@ -68,10 +68,6 @@ wget -nv  -O "config/bootloaders/splash.svg" \
 mkdir -p config/hooks/normal
 cp -a ${LIVE_BUILD_EXAMPLES}/hooks/reproducible/* config/hooks/normal
 
-# https://lists.debian.org/debian-live/2026/03/msg00004.html
-rm -fv config/hooks/normal/5000-reproducible-timestamp-for-pool.hook.binary
-rm -fv config/hooks/normal/5010-reproducible-timestamp-for-installer-kernel.hook.binary
-
 cat<<EOF > config/package-lists/diffos.list.chroot
 firmware-ath9k-htc
 firmware-carl9170

@@ -94,8 +94,26 @@ cp -a ${LIVE_BUILD_EXAMPLES}/hooks/reproducible/* config/hooks/normal
 cat << EOFHOOK > config/hooks/normal/9090-diffos.hook.chroot
 #!/bin/sh
 set -e
-sed -i 's/LIVE_HOSTNAME="debian"/LIVE_HOSTNAME="diffos"/' /usr/lib/live/init-config.sh
-sed -i 's/LIVE_USER_FULLNAME="Debian Live user"/LIVE_USER_FULLNAME="DiffOS Live user"/' /usr/lib/live/init-config.sh
+if test -L /etc/alternatives/desktop-theme; then
+    update-alternatives --set desktop-theme /usr/share/desktop-base/futureprototype-theme
+fi
+if test -L /etc/alternatives/desktop-grub; then
+    update-alternatives --set desktop-grub /usr/share/desktop-base/ceratopsian-theme/grub/grub-4x3.png
+fi
+if test -L /etc/alternatives/desktop-login-background; then
+    update-alternatives --set desktop-login-background /usr/share/desktop-base/lines-theme/login/background-nologo.svg
+fi
+if command -v plymouth-set-default-theme > /dev/null; then
+    plymouth-set-default-theme -R tribar
+fi
+if test -f /usr/lib/live/init-config.sh; then
+    sed -i 's/LIVE_HOSTNAME="debian"/LIVE_HOSTNAME="diffos"/' /usr/lib/live/init-config.sh
+    sed -i 's/LIVE_USER_FULLNAME="Debian Live user"/LIVE_USER_FULLNAME="DiffOS Live user"/' /usr/lib/live/init-config.sh
+fi
+# https://bugs.debian.org/1144959
+if test -f /usr/share/ibus-mozc/ibus-mozc-gnome-initial-setup.sh && ! grep -q ja_JP /usr/share/ibus-mozc/ibus-mozc-gnome-initial-setup.sh; then
+    sed -i '1a locale | grep -q 'ja_JP' || exit 0' /usr/share/ibus-mozc/ibus-mozc-gnome-initial-setup.sh
+fi
 echo "P: \$(basename \$0) Bugfix hook has been applied"
 EOFHOOK
 chmod +x config/hooks/normal/9090-diffos.hook.chroot

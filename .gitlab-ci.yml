@@ -74,7 +74,7 @@ build-amd64:
   extends: .build
   parallel:
     matrix:
-      - CONFIGURATION: [ slim, standard, gnome, kde, xfce ]
+      - CONFIGURATION: [ slim, standard, gnome, kde, xfce, cinnamon, mate, lxde, lxqt ]
 
 build-arm64:
   needs: [ "container-arm64" ]
@@ -84,7 +84,7 @@ build-arm64:
   extends: .build
   parallel:
     matrix:
-      - CONFIGURATION: [ slim, standard, gnome, kde, xfce ]
+      - CONFIGURATION: [ slim, standard, gnome, kde, xfce, cinnamon, mate, lxde, lxqt ]
 
 build-ppc64el:
   needs: [ "container-ppc64el" ]
@@ -158,6 +158,38 @@ release:
           url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-xfce.iso.SHA256SUM'
           direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-xfce.iso.SHA256SUM'
           link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-cinnamon.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-cinnamon.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-cinnamon.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-cinnamon.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-cinnamon.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-cinnamon.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-mate.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-mate.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-mate.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-mate.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-mate.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-mate.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-lxde.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-lxde.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-lxde.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-lxde.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-lxde.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-lxde.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-lxqt.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-lxqt.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-lxqt.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-amd64-lxqt.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-amd64-lxqt.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-amd64-lxqt.iso.SHA256SUM'
+          link_type: 'other'
         - name: 'diffos-$CI_COMMIT_TAG-arm64-slim.iso'
           url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-slim.iso'
           direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-slim.iso'
@@ -197,6 +229,38 @@ release:
         - name: 'diffos-$CI_COMMIT_TAG-arm64-xfce.iso.SHA256SUM'
           url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-xfce.iso.SHA256SUM'
           direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-xfce.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-cinnamon.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-cinnamon.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-cinnamon.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-cinnamon.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-cinnamon.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-cinnamon.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-mate.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-mate.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-mate.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-mate.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-mate.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-mate.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-lxde.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-lxde.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-lxde.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-lxde.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-lxde.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-lxde.iso.SHA256SUM'
+          link_type: 'other'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-lxqt.iso'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-lxqt.iso'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-lxqt.iso'
+          link_type: 'image'
+        - name: 'diffos-$CI_COMMIT_TAG-arm64-lxqt.iso.SHA256SUM'
+          url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-arm64-lxqt.iso.SHA256SUM'
+          direct_asset_path: '/diffos-$CI_COMMIT_TAG-arm64-lxqt.iso.SHA256SUM'
           link_type: 'other'
         - name: 'diffos-$CI_COMMIT_TAG-ppc64el-standard.iso'
           url: '${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/$CI_PROJECT_NAME/$CI_COMMIT_TAG/diffos-$CI_COMMIT_TAG-ppc64el-standard.iso'

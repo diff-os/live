@@ -36,14 +36,34 @@ case ${CONFIGURATION} in
     "standard")
 	PACKAGES="live-task-standard"
 	;;
+    "cinnamon")
+	PACKAGES="live-task-cinnamon spice-vdagent"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	;;
     "gnome")
-	PACKAGES="live-task-gnome spice-vdagent spice-webdavd calamares-settings-diffos calamares-settings-debian- thunderbird- thunderbird-l10n-ja- kasumi- mlterm- xiterm+thai-"
+	PACKAGES="live-task-gnome spice-vdagent"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="$PACKAGES spice-webdavd thunderbird- thunderbird-l10n-ja- kasumi- mlterm- xiterm+thai-"
 	;;
     "kde")
-	PACKAGES="live-task-kde spice-vdagent calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="live-task-kde spice-vdagent"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	;;
+    "lxde")
+	PACKAGES="live-task-lxde spice-vdagent"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	;;
+    "lxqt")
+	PACKAGES="live-task-lxqt spice-vdagent"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	;;
+    "mate")
+	PACKAGES="live-task-mate spice-vdagent"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
 	;;
     "xfce")
-	PACKAGES="live-task-xfce spice-vdagent calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="live-task-xfce spice-vdagent"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
 	;;
     *)
 	echo "Unknown CONFIGURATION"
@@ -58,8 +78,11 @@ iw
 EOF
 
 echo "$PACKAGES" > config/package-lists/desktop.list.chroot
-echo "espeakup" > config/package-lists/accessibility.list.binary
-echo "brltty" >> config/package-lists/accessibility.list.binary
+
+if test $CONFIGURATION != "slim"; then
+    echo "espeakup" > config/package-lists/accessibility.list.binary
+    echo "brltty" >> config/package-lists/accessibility.list.binary
+fi
 
 mkdir -pv config/bootloaders
 wget -nv -O "config/bootloaders/splash.svg" \

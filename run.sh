@@ -38,32 +38,32 @@ case ${CONFIGURATION} in
 	;;
     "cinnamon")
 	PACKAGES="live-task-cinnamon spice-vdagent"
-	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian- desktop-base-diffos"
 	;;
     "gnome")
 	PACKAGES="live-task-gnome spice-vdagent"
-	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
-	PACKAGES="$PACKAGES spice-webdavd thunderbird- thunderbird-l10n-ja- kasumi- mlterm- xiterm+thai-"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian- desktop-base-diffos"
+	PACKAGES="$PACKAGES spice-webdavd thunderbird- thunderbird-l10n-ja- kasumi- mlterm- xiterm+thai- debian-reference-it- debian-reference-es- goldendict-ng- uim-gtk2.0-"
 	;;
     "kde")
 	PACKAGES="live-task-kde spice-vdagent"
-	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian- desktop-base-diffos"
 	;;
     "lxde")
 	PACKAGES="live-task-lxde spice-vdagent"
-	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian- desktop-base-diffos"
 	;;
     "lxqt")
 	PACKAGES="live-task-lxqt spice-vdagent"
-	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian- desktop-base-diffos"
 	;;
     "mate")
 	PACKAGES="live-task-mate spice-vdagent"
-	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian- desktop-base-diffos"
 	;;
     "xfce")
 	PACKAGES="live-task-xfce spice-vdagent"
-	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian-"
+	PACKAGES="$PACKAGES calamares-settings-diffos calamares-settings-debian- desktop-base-diffos"
 	;;
     *)
 	echo "Unknown CONFIGURATION"
@@ -94,18 +94,6 @@ cp -a ${LIVE_BUILD_EXAMPLES}/hooks/reproducible/* config/hooks/normal
 cat << EOFHOOK > config/hooks/normal/9090-diffos.hook.chroot
 #!/bin/sh
 set -e
-if test -L /etc/alternatives/desktop-theme; then
-    update-alternatives --set desktop-theme /usr/share/desktop-base/futureprototype-theme
-fi
-if test -L /etc/alternatives/desktop-grub; then
-    update-alternatives --set desktop-grub /usr/share/desktop-base/ceratopsian-theme/grub/grub-4x3.png
-fi
-if test -L /etc/alternatives/desktop-login-background; then
-    update-alternatives --set desktop-login-background /usr/share/desktop-base/lines-theme/login/background-nologo.svg
-fi
-if command -v plymouth-set-default-theme > /dev/null; then
-    plymouth-set-default-theme -R tribar
-fi
 if test -f /usr/lib/live/init-config.sh; then
     sed -i 's/LIVE_HOSTNAME="debian"/LIVE_HOSTNAME="diffos"/' /usr/lib/live/init-config.sh
     sed -i 's/LIVE_USER_FULLNAME="Debian Live user"/LIVE_USER_FULLNAME="DiffOS Live user"/' /usr/lib/live/init-config.sh

@@ -21,6 +21,12 @@ Run in a virtual machine:
 kvm -m 12G -cdrom diffos-X.Y.Z-amd64-gnome.iso
 ```
 
+Add `-bios /usr/share/qemu/OVMF.fd` to boot with EFI:
+
+```
+kvm -m 12G -bios /usr/share/qemu/OVMF.fd -cdrom diffos-X.Y.Z-amd64-gnome.iso
+```
+
 Run and install in a virtual machine to a disk image:
 
 ```
@@ -80,8 +86,10 @@ wget https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diff
 wget https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-gnome.iso.SHA256SUM
 sha256sum -c diffos-main-amd64-gnome.iso.SHA256SUM
 kvm -m 12G -cdrom diffos-main-amd64-gnome.iso
+kvm -m 12G -bios /usr/share/qemu/OVMF.fd -cdrom diffos-main-amd64-gnome.iso
 dd if=/dev/zero of=hda.raw count=20 bs=1G conv=sparse
 kvm -m 12G -hda hda.raw -cdrom diffos-main-amd64-gnome.iso
+kvm -m 12G -bios /usr/share/qemu/OVMF.fd -hda hda.raw -cdrom diffos-main-amd64-gnome.iso
 dd if=diffos-main-amd64-gnome.iso of=/dev/sdX # use sdX for USB drive
 ```
 

@@ -134,6 +134,10 @@ fi
 if test -f /usr/share/ibus-mozc/ibus-mozc-gnome-initial-setup.sh && ! grep -q ja_JP /usr/share/ibus-mozc/ibus-mozc-gnome-initial-setup.sh; then
     sed -i '1a locale | grep -q 'ja_JP' || exit 0' /usr/share/ibus-mozc/ibus-mozc-gnome-initial-setup.sh
 fi
+# https://bugs.debian.org/992753
+if test -f /usr/share/ibus-anthy/ibus-anthy-gnome-initial-setup.sh && ! grep -q ja_JP /usr/share/ibus-anthy/ibus-anthy-gnome-initial-setup.sh; then
+    sed -i '1a locale | grep -q 'ja_JP' || exit 0' /usr/share/ibus-anthy/ibus-anthy-gnome-initial-setup.sh
+fi
 echo "P: \$(basename \$0) Bugfix hook has been applied"
 EOFHOOK
 chmod +x config/hooks/normal/9090-diffos.hook.chroot

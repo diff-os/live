@@ -66,7 +66,11 @@ case ${CONFIGURATION} in
 	PACKAGES="$PACKAGES ibus-m17n im-config"
 	PACKAGES="$PACKAGES ibus-libpinyin"
 	PACKAGES="$PACKAGES ibus-chewing"
-	PACKAGES="$PACKAGES ibus-anthy ibus-mozc"
+	PACKAGES="$PACKAGES ibus-anthy"
+	if test $ARCH != ppc64el; then
+	    # https://bugs.debian.org/1130733
+	    PACKAGES="$PACKAGES ibus-mozc"
+	fi
 	PACKAGES="$PACKAGES manpages-ja-dev-"
 	PACKAGES="$PACKAGES manpages-pl-dev-"
 	PACKAGES="$PACKAGES fortunes-it-"

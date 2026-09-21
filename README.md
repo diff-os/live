@@ -1,6 +1,8 @@
 # DiffOS Live Images
 
-This project build and publish the DiffOS Live Images.
+The [DiffOS Live](https://codeberg.org/DiffOS/live) project build and
+publish DiffOS Live Images, for running and installing DiffOS on
+physical (or virtual) machines.
 
 ## Release Images
 
@@ -15,7 +17,7 @@ wget https://gitlab.com/api/v4/projects/74605792/packages/generic/live/X.Y.Z/dif
 sha256sum -c diffos-X.Y.Z-amd64-gnome.iso.SHA256SUM
 ```
 
-Run in a virtual machine:
+Run in a virtual machine (`-m 12G` means 12GB RAM):
 
 ```
 kvm -m 12G -cdrom diffos-X.Y.Z-amd64-gnome.iso

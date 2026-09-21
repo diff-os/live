@@ -56,41 +56,41 @@ The following images and may or may not work (or even exist).
 
 | Architecture | Configuration | Image | Checksum |
 | ------------ | ------------- | ----- | -------- |
-| amd64 | Cinnamon | [diffos-main-amd64-cinnamon.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-cinnamon.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-cinnamon.iso.SHA256SUM) |
-| amd64 | GNOME | [diffos-main-amd64-gnome.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-gnome.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-gnome.iso.SHA256SUM) |
-| amd64 | KDE | [diffos-main-amd64-kde.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-kde.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-kde.iso.SHA256SUM) |
-| amd64 | LXDE | [diffos-main-amd64-lxde.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-lxde.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-lxde.iso.SHA256SUM) |
-| amd64 | LXQt | [diffos-main-amd64-lxqt.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-lxqt.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-lxqt.iso.SHA256SUM) |
-| amd64 | MATE | [diffos-main-amd64-mate.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-mate.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-mate.iso.SHA256SUM) |
-| amd64 | Xfce | [diffos-main-amd64-xfce.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-xfce.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-xfce.iso.SHA256SUM) |
-| amd64 | slim | [diffos-main-amd64-slim.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-slim.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-slim.iso.SHA256SUM) |
-| amd64 | standard | [diffos-main-amd64-standard.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-standard.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-standard.iso.SHA256SUM) |
-| arm64 | Cinnamon | [diffos-main-arm64-cinnamon.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-cinnamon.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-cinnamon.iso.SHA256SUM) |
-| arm64 | GNOME | [diffos-main-arm64-gnome.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-gnome.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-gnome.iso.SHA256SUM) |
-| arm64 | KDE | [diffos-main-arm64-kde.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-kde.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-kde.iso.SHA256SUM) |
-| arm64 | LXDE | [diffos-main-arm64-lxde.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-lxde.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-lxde.iso.SHA256SUM) |
-| arm64 | LXQt | [diffos-main-arm64-lxqt.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-lxqt.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-lxqt.iso.SHA256SUM) |
-| arm64 | MATE | [diffos-main-arm64-mate.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-mate.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-mate.iso.SHA256SUM) |
-| arm64 | Xfce | [diffos-main-arm64-xfce.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-xfce.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-xfce.iso.SHA256SUM) |
-| arm64 | slim | [diffos-main-arm64-slim.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-slim.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-slim.iso.SHA256SUM) |
-| arm64 | standard | [diffos-main-arm64-standard.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-standard.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-arm64-standard.iso.SHA256SUM) |
-| ppc64el | GNOME | [diffos-main-ppc64el-gnome.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-ppc64el-gnome.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-ppc64el-gnome.iso.SHA256SUM) |
-| ppc64el | standard | [diffos-main-ppc64el-standard.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-ppc64el-standard.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-ppc64el-standard.iso.SHA256SUM) |
-| riscv64 | GNOME | [diffos-main-riscv64-gnome.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-riscv64-gnome.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-riscv64-gnome.iso.SHA256SUM) |
-| riscv64 | standard | [diffos-main-riscv64-standard.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-riscv64-standard.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-riscv64-standard.iso.SHA256SUM) |
+| amd64 | Cinnamon | [diffos-trixie-amd64-cinnamon.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-cinnamon.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-cinnamon.iso.SHA256SUM) |
+| amd64 | GNOME | [diffos-trixie-amd64-gnome.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-gnome.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-gnome.iso.SHA256SUM) |
+| amd64 | KDE | [diffos-trixie-amd64-kde.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-kde.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-kde.iso.SHA256SUM) |
+| amd64 | LXDE | [diffos-trixie-amd64-lxde.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-lxde.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-lxde.iso.SHA256SUM) |
+| amd64 | LXQt | [diffos-trixie-amd64-lxqt.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-lxqt.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-lxqt.iso.SHA256SUM) |
+| amd64 | MATE | [diffos-trixie-amd64-mate.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-mate.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-mate.iso.SHA256SUM) |
+| amd64 | Xfce | [diffos-trixie-amd64-xfce.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-xfce.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-xfce.iso.SHA256SUM) |
+| amd64 | slim | [diffos-trixie-amd64-slim.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-slim.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-slim.iso.SHA256SUM) |
+| amd64 | standard | [diffos-trixie-amd64-standard.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-standard.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-standard.iso.SHA256SUM) |
+| arm64 | Cinnamon | [diffos-trixie-arm64-cinnamon.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-cinnamon.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-cinnamon.iso.SHA256SUM) |
+| arm64 | GNOME | [diffos-trixie-arm64-gnome.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-gnome.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-gnome.iso.SHA256SUM) |
+| arm64 | KDE | [diffos-trixie-arm64-kde.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-kde.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-kde.iso.SHA256SUM) |
+| arm64 | LXDE | [diffos-trixie-arm64-lxde.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-lxde.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-lxde.iso.SHA256SUM) |
+| arm64 | LXQt | [diffos-trixie-arm64-lxqt.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-lxqt.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-lxqt.iso.SHA256SUM) |
+| arm64 | MATE | [diffos-trixie-arm64-mate.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-mate.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-mate.iso.SHA256SUM) |
+| arm64 | Xfce | [diffos-trixie-arm64-xfce.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-xfce.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-xfce.iso.SHA256SUM) |
+| arm64 | slim | [diffos-trixie-arm64-slim.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-slim.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-slim.iso.SHA256SUM) |
+| arm64 | standard | [diffos-trixie-arm64-standard.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-standard.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-arm64-standard.iso.SHA256SUM) |
+| ppc64el | GNOME | [diffos-trixie-ppc64el-gnome.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-ppc64el-gnome.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-ppc64el-gnome.iso.SHA256SUM) |
+| ppc64el | standard | [diffos-trixie-ppc64el-standard.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-ppc64el-standard.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-ppc64el-standard.iso.SHA256SUM) |
+| riscv64 | GNOME | [diffos-trixie-riscv64-gnome.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-riscv64-gnome.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-riscv64-gnome.iso.SHA256SUM) |
+| riscv64 | standard | [diffos-trixie-riscv64-standard.iso](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-riscv64-standard.iso) | [SHA256](https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-riscv64-standard.iso.SHA256SUM) |
 
 Usage example:
 
 ```
-wget https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-gnome.iso
-wget https://gitlab.com/api/v4/projects/74605792/packages/generic/live/main/diffos-main-amd64-gnome.iso.SHA256SUM
-sha256sum -c diffos-main-amd64-gnome.iso.SHA256SUM
-kvm -m 12G -cdrom diffos-main-amd64-gnome.iso
-kvm -m 12G -bios /usr/share/qemu/OVMF.fd -cdrom diffos-main-amd64-gnome.iso
+wget https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-gnome.iso
+wget https://gitlab.com/api/v4/projects/74605792/packages/generic/live/trixie/diffos-trixie-amd64-gnome.iso.SHA256SUM
+sha256sum -c diffos-trixie-amd64-gnome.iso.SHA256SUM
+kvm -m 12G -cdrom diffos-trixie-amd64-gnome.iso
+kvm -m 12G -bios /usr/share/qemu/OVMF.fd -cdrom diffos-trixie-amd64-gnome.iso
 dd if=/dev/zero of=hda.raw count=20 bs=1G conv=sparse
-kvm -m 12G -hda hda.raw -cdrom diffos-main-amd64-gnome.iso
-kvm -m 12G -bios /usr/share/qemu/OVMF.fd -hda hda.raw -cdrom diffos-main-amd64-gnome.iso
-dd if=diffos-main-amd64-gnome.iso of=/dev/sdX # use sdX for USB drive
+kvm -m 12G -hda hda.raw -cdrom diffos-trixie-amd64-gnome.iso
+kvm -m 12G -bios /usr/share/qemu/OVMF.fd -hda hda.raw -cdrom diffos-trixie-amd64-gnome.iso
+dd if=diffos-trixie-amd64-gnome.iso of=/dev/sdX # use sdX for USB drive
 ```
 
 ## Design

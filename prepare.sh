@@ -40,7 +40,7 @@ esac
 # https://docs.gitlab.com/ci/docker/using_docker_build/#buildah-example
 echo "$CI_REGISTRY_PASSWORD" | buildah login --password-stdin -u "$CI_REGISTRY_USER" "$CI_REGISTRY"
 buildah build ${ARGS:-} -t $CI_REGISTRY_IMAGE:$CI_JOB_NAME container
-test "$CI_COMMIT_REF_PROTECTED" = true && buildah push $CI_REGISTRY_IMAGE:$CI_JOB_NAME
+buildah push $CI_REGISTRY_IMAGE:$CI_JOB_NAME
 buildah logout "$CI_REGISTRY"
 
 exit 0

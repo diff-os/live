@@ -105,8 +105,9 @@ esac
 mkdir -pv config/package-lists
 
 cat<<EOF > config/package-lists/diffos.list
-wpasupplicant
 iw
+wireless-tools
+wpasupplicant
 EOF
 
 echo "$PACKAGES" > config/package-lists/desktop.list.chroot

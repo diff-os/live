@@ -26,7 +26,7 @@ else
     LIVE_BUILD_EXAMPLES=/usr/share/doc/live-build/examples
 fi
 
-SUITE=trixie
+SUITE=forky
 
 ARCH=$(dpkg --print-architecture)
 case ${CONFIGURATION} in
@@ -166,8 +166,8 @@ lb config \
    --mirror-bootstrap "http://deb.diffos.org/diffos/" \
    --mirror-chroot "http://deb.diffos.org/diffos/" \
    --mirror-chroot-security "http://security.diffos.org/" \
-   --parent-distribution-binary "diffos-trixie" \
-   --parent-distribution-chroot "diffos-trixie" \
+   --parent-distribution-binary "diffos-$SUITE" \
+   --parent-distribution-chroot "diffos-$SUITE" \
    --parent-mirror-binary "http://deb.diffos.org/diffos/" \
    --parent-mirror-binary-security "http://security.diffos.org/" \
    --parent-mirror-bootstrap "http://deb.diffos.org/diffos/" \

@@ -17,6 +17,28 @@ wget https://gitlab.com/api/v4/projects/74605792/packages/generic/live/X.Y.Z/dif
 sha256sum -c diffos-X.Y.Z-amd64-gnome.iso.SHA256SUM
 ```
 
+Verify the image, confirming a successful signature verification
+against key fingerprint below in the `gpg --verify` output, and a
+successful `OK` output from the final `sha256sum` command.
+
+```
+wget https://www.diffos.org/live/diffos-X.Y.Z.SHA256SUM
+wget https://www.diffos.org/live/diffos-X.Y.Z.SHA256SUM.asc
+wget -O- https://josefsson.org/key-20190320.txt | gpg --import
+# pub   ed25519 2019-03-20 [SC] [expires: 2027-05-24]
+#       B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE
+# uid           [ultimate] Simon Josefsson <simon@josefsson.org>
+# sub   cv25519 2019-03-20 [E] [expires: 2027-05-24]
+#       A9EC8F4D7F1E50ED3DEF49A902923D7EE76EBD60
+# sub   ed25519 2019-03-20 [A] [expires: 2027-05-24]
+#       CA7E37164342DF3133DF349780260EE8A9B92B2B
+# sub   ed25519 2019-03-20 [S] [expires: 2027-05-24]
+#       A3CC9C870B9D310ABAD4CF2F51722B08FE4745A2
+gpg --verify diffos-X.Y.Z.SHA256SUM.asc
+wget https://www.diffos.org/live/X.Y.Z/diffos-X.Y.Z-amd64-gnome.iso
+grep diffos-X.Y.Z-amd64-gnome.iso diffos-X.Y.Z.SHA256SUM | sha256sum -c
+```
+
 Run in a virtual machine (`-m 12G` means 12GB RAM):
 
 ```
@@ -98,6 +120,24 @@ dd if=diffos-trixie-amd64-gnome.iso of=/dev/sdX # use sdX for USB drive
 ## Design
 
 See [debian-libre-live](https://gitlab.com/debdistutils/debian-libre/debian-libre-live).
+
+## GPG key
+
+The GPG keys used to sign artifacts (e.g., ISO images and apt archive)
+is the following key which can be downloaded here:
+[https://josefsson.org/key-20190320.txt](https://josefsson.org/key-20190320.txt)
+
+```
+pub   ed25519 2019-03-20 [SC] [expires: 2027-05-24]
+      B1D2BD1375BECB784CF4F8C4D73CF638C53C06BE
+uid           [ultimate] Simon Josefsson <simon@josefsson.org>
+sub   cv25519 2019-03-20 [E] [expires: 2027-05-24]
+      A9EC8F4D7F1E50ED3DEF49A902923D7EE76EBD60
+sub   ed25519 2019-03-20 [A] [expires: 2027-05-24]
+      CA7E37164342DF3133DF349780260EE8A9B92B2B
+sub   ed25519 2019-03-20 [S] [expires: 2027-05-24]
+      A3CC9C870B9D310ABAD4CF2F51722B08FE4745A2
+```
 
 ## License
 

@@ -44,6 +44,7 @@ container-riscv64:
   - setarch --show
   - capsh --print
   - apt-get update
+  - apt-get dist-upgrade -y
   - mkdir /work && cp run.sh /work && cd /work # /builds nodev mount
   - ./run.sh 2>&1 | tee -p $CI_PROJECT_DIR/run.log | head -1000
   - ISO=diffos-${CI_COMMIT_TAG:-$CI_COMMIT_BRANCH}-$LBHOST-$CONFIGURATION.iso

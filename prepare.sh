@@ -19,7 +19,8 @@ set -eux
 
 test -n "$CI_REGISTRY"
 
-apt-get update -q 2>&1 | tail
+apt-get update -q
+apt-get dist-upgrade -y
 apt-get install -qq -y buildah ca-certificates libcap2-bin 2>&1 | tail
 
 pwd
